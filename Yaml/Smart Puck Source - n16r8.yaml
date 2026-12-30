@@ -77,6 +77,8 @@ script:
 logger:
 
 api:
+  encryption:
+    key: !secret api_encryption_key
   on_client_connected:
     then:
       - delay: 500ms
@@ -325,6 +327,7 @@ light:
 
 ota:
   - platform: esphome
+    password: !secret ota_password
 
 wifi:
   ssid: !secret wifi_ssid
