@@ -1,8 +1,13 @@
 esphome:
   name: esphome-web-cec770
   friendly_name: Smart Puck 1
-  min_version: 2026.4.0
+  min_version: 2026.12.0
   name_add_mac_suffix: false
+  # ESPHome only enables the first wake word by default, so enable the second here.
+  on_boot:
+    priority: -100
+    then:
+      - micro_wake_word.enable_model: hey_jarvis_model
 
 esp32:
   board: esp32-s3-devkitc-1
@@ -22,7 +27,8 @@ esp32:
 
 psram:
   mode: octal
-  speed: 80MHz
+  # At 80MHz this board randomly crashes in the wake word engine (corrupted memory)
+  speed: 40MHz
 
 # Tracking variable to coordinate wake word restarts
 globals:
@@ -30,10 +36,43 @@ globals:
     type: bool
     restore_value: no
     initial_value: 'false'
-  - id: active_timer_count
+  # What the status LED should show: 0 = nothing, 1 = listening, 2 = speaking, 3 = error
+  - id: led_phase
     type: int
     restore_value: no
     initial_value: '0'
+
+script:
+  # The one place that decides the status LED colour. Mute wins over everything,
+  # and a running timer only shows when nothing else is going on.
+  - id: update_led
+    mode: restart
+    then:
+      - lambda: |-
+          auto call = id(puck_led).make_call();
+          call.set_state(true);
+          call.set_effect("None");
+          if (id(mute).state) {
+            call.set_rgb(1.0f, 0.0f, 0.0f);
+            call.set_brightness(0.3f);
+          } else if (id(led_phase) == 3) {
+            call.set_rgb(1.0f, 0.0f, 0.0f);
+            call.set_brightness(0.7f);
+          } else if (id(led_phase) == 2) {
+            call.set_rgb(0.6f, 0.0f, 1.0f);
+            call.set_brightness(0.6f);
+          } else if (id(led_phase) == 1) {
+            call.set_rgb(0.0f, 1.0f, 1.0f);
+            call.set_brightness(0.6f);
+          } else if (!id(assist).get_timers().empty()) {
+            call.set_rgb(1.0f, 0.35f, 0.0f);
+            call.set_brightness(0.6f);
+            call.set_effect("Slow Pulse");
+          } else {
+            call = id(puck_led).make_call();
+            call.set_state(false);
+          }
+          call.perform();
 
 logger:
 
@@ -41,12 +80,18 @@ api:
   on_client_connected:
     then:
       - delay: 500ms
-      - light.turn_off: led_circle
+      - script.execute: update_led
       - media_player.volume_set: 1.0
-      - micro_wake_word.start:
+      - if:
+          condition:
+            not:
+              switch.is_on: mute
+          then:
+            - micro_wake_word.start:
   on_client_disconnected:
     then:
       - voice_assistant.stop: 
+      - lambda: "if (id(led_phase) == 1) id(led_phase) = 0; id(update_led).execute();"
 
 # Using two separate named buses to prevent I2S hardware contention on the S3
 i2s_audio:
@@ -97,25 +142,19 @@ media_player:
         file: "audio/timer_done.mp3"
     on_play:
       - switch.turn_on: amp_enable
-      - light.turn_on:
-          id: led_circle           
-          brightness: 90%
-          effect: "Talking Swirl"
+      - lambda: "if (id(led_phase) != 1) id(led_phase) = 2; id(update_led).execute();"
     on_announcement:
       - switch.turn_on: amp_enable
-      - light.turn_on:
-          id: led_circle           
-          brightness: 90%
-          effect: "Talking Swirl"
+      - lambda: "if (id(led_phase) != 1) id(led_phase) = 2; id(update_led).execute();"
     on_pause:            
       - switch.turn_off: amp_enable 
-      - light.turn_off: led_circle
+      - lambda: "if (id(led_phase) == 2) id(led_phase) = 0; id(update_led).execute();"
     on_idle:
       - switch.turn_off: amp_enable 
-      - light.turn_off: led_circle
+      - lambda: "if (id(led_phase) == 2) id(led_phase) = 0; id(update_led).execute();"
       # Safety-net: wait long enough for VA state machine to fully settle
       # (VA wind-down can take ~400ms after on_idle fires), then restart
-      # MWW only if neither VA nor MWW is already running.
+      # MWW only if neither VA nor MWW is already running and we're not muted.
       - delay: 1500ms
       - if:
           condition:
@@ -124,25 +163,11 @@ media_player:
                   voice_assistant.is_running:
               - not:
                   micro_wake_word.is_running:
+              - not:
+                  switch.is_on: mute
           then:
             - micro_wake_word.start:
-      # If a timer is still active after this announcement finished (e.g. the
-      # timer-done chime just played), restore the timer-pulse LED instead of
-      # leaving it dark.
-      - if:
-          condition:
-            and:
-              - lambda: "return id(active_timer_count) > 0;"
-              - not:
-                  voice_assistant.is_running:
-          then:
-            - light.turn_on:
-                id: led_circle
-                brightness: 60%
-                red: 100%
-                green: 35%
-                blue: 0%
-                effect: "Slow Pulse"
+            - lambda: "if (id(led_phase) == 1) id(led_phase) = 0; id(update_led).execute();"
 
 voice_assistant:
   id: assist
@@ -152,34 +177,40 @@ voice_assistant:
   noise_suppression_level: 2
   auto_gain: 31dBFS
   volume_multiplier: 3.0
+  on_listening:
+    - lambda: "id(led_phase) = 1; id(update_led).execute();"
+  on_stt_end:
+    - lambda: "if (id(led_phase) == 1) id(led_phase) = 0; id(update_led).execute();"
   on_error:
     - switch.turn_off: amp_enable
-    - light.turn_off: led_circle 
-    - micro_wake_word.start:
-    - light.turn_on:
-        id: led_circle           
-        red: 70%
-        green: 0%
-        blue: 0%
-        brightness: 40%
-        effect: "Error Swirl"
+    - lambda: "id(led_phase) = 3; id(update_led).execute();"
+    - if:
+        condition:
+          not:
+            switch.is_on: mute
+        then:
+          - micro_wake_word.start:
     - delay: 3s
-    - light.turn_off: led_circle
+    - lambda: "if (id(led_phase) == 3) id(led_phase) = 0; id(update_led).execute();"
   on_end:
     - logger.log: "VA Pipeline Ended"
+    - lambda: "if (id(led_phase) == 1) id(led_phase) = 0; id(update_led).execute();"
     - if:
         condition:
           lambda: return !id(tts_active);
         then:
           # Delay to ensure media player releases the I2S bus
           - delay: 200ms
-          - micro_wake_word.start:
+          - if:
+              condition:
+                not:
+                  switch.is_on: mute
+              then:
+                - micro_wake_word.start:
     # Always reset after the branch so stale true can't block future pipelines
     - globals.set:
         id: tts_active
         value: 'false'
-  on_stt_end:
-    - light.turn_off: led_circle
   on_tts_start:
     - globals.set:
         id: tts_active
@@ -198,48 +229,20 @@ voice_assistant:
   # "timers are not supported on this device". Timers themselves run
   # entirely locally on the ESP32 — no HA round-trip required.
   on_timer_started:
-    - globals.set:
-        id: active_timer_count
-        value: !lambda "return id(active_timer_count) + 1;"
     - logger.log:
         format: "Timer started: %s"
         args: ["timer.name.c_str()"]
-    - if:
-        condition:
-          and:
-            - not:
-                voice_assistant.is_running:
-            - not:
-                media_player.is_playing: esps3_media_player
-        then:
-          - light.turn_on:
-              id: led_circle
-              brightness: 60%
-              red: 100%
-              green: 35%
-              blue: 0%
-              effect: "Slow Pulse"
+    - script.execute: update_led
 
   on_timer_cancelled:
-    - globals.set:
-        id: active_timer_count
-        value: !lambda "return id(active_timer_count) > 0 ? id(active_timer_count) - 1 : 0;"
     - logger.log:
         format: "Timer cancelled: %s"
         args: ["timer.name.c_str()"]
-    - if:
-        condition:
-          and:
-            - lambda: "return id(active_timer_count) <= 0;"
-            - not:
-                voice_assistant.is_running:
-        then:
-          - light.turn_off: led_circle
+    # The timer is only removed from the list after this trigger, so wait a moment
+    - delay: 50ms
+    - script.execute: update_led
 
   on_timer_finished:
-    - globals.set:
-        id: active_timer_count
-        value: !lambda "return id(active_timer_count) > 0 ? id(active_timer_count) - 1 : 0;"
     - logger.log:
         format: "Timer finished: %s"
         args: ["timer.name.c_str()"]
@@ -248,11 +251,7 @@ voice_assistant:
     - media_player.speaker.play_on_device_media_file:
         media_file: timer_done_sound
         announcement: true
-    # No manual LED handling needed here — esps3_media_player's
-    # on_announcement / on_idle chain already does the amp enable/disable
-    # sequencing and swirl, exactly like the wake-word chime does. The
-    # on_idle block above restores the timer-pulse LED afterward if any
-    # timers remain.
+    # esps3_media_player's on_idle turns the amp back off after the chime.
 
 switch:
   - platform: restart
@@ -270,8 +269,10 @@ switch:
       - micro_wake_word.stop:
       - voice_assistant.stop:
       - switch.turn_off: amp_enable
+      - lambda: "id(led_phase) = 0; id(update_led).execute();"
     on_turn_off:
       - micro_wake_word.start:
+      - script.execute: update_led
 
 micro_wake_word:
   id: mww
@@ -294,6 +295,7 @@ micro_wake_word:
         id: tts_active
         value: 'false'
     - micro_wake_word.stop:
+    - lambda: "id(led_phase) = 1; id(update_led).execute();"
     - switch.turn_on: amp_enable
     - delay: 50ms             # give amp time to stabilise before audio starts
     - media_player.speaker.play_on_device_media_file:
@@ -301,94 +303,25 @@ micro_wake_word:
         announcement: true    
     - voice_assistant.start:
         wake_word: !lambda return wake_word;
-    - light.turn_off: led_circle                    
-    - light.turn_on:
-        id: led_circle           
-        effect: "Listening Swirl"
-        brightness: 90%
 
 light:
+  # RGB LED on the ESP32-S3 board itself (GPIO48 on most boards, GPIO38 on some)
   - platform: esp32_rmt_led_strip
-    id: led_circle
-    rgb_order: GRB
-    pin: GPIO12
-    num_leds: 25
+    id: puck_led
+    name: "Status LED"
+    pin: GPIO48
+    num_leds: 1
     chipset: ws2812
-    name: "light Ring"
+    channel_colors: GRB
+    restore_mode: ALWAYS_OFF
+    default_transition_length: 200ms
     effects:
-      - pulse:
-          name: "Fast Pulse"
-          transition_length: 0.45s
-          update_interval: 0.45s
-          min_brightness: 0%
-          max_brightness: 50%
       - pulse:
           name: "Slow Pulse"
           transition_length: 2.0s
           update_interval: 2.0s
           min_brightness: 0%
           max_brightness: 100%
-      - random:
-          name: "Random Colors"
-          transition_length: 1s
-          update_interval: 2s
-      - addressable_color_wipe:
-          name: "Listening Swirl"
-          colors:
-            - red: 0%
-              green: 80%
-              blue: 80%
-              num_leds: 10
-              gradient: true
-            - red: 0%
-              green: 0%
-              blue: 0%
-              num_leds: 14            
-          add_led_interval: 60ms
-      - addressable_color_wipe:
-          name: Talking Swirl
-          colors:
-            - red: 50%
-              green: 0%
-              blue: 80%
-              num_leds: 12
-              gradient: true
-            - red: 0%
-              green: 0%
-              blue: 0%
-              num_leds: 12             
-          add_led_interval: 70ms
-          reverse: True
-      - addressable_color_wipe:
-          name: Error Swirl
-          colors:
-            - red: 60%
-              green: 0%
-              blue: 0%
-              num_leds: 14
-              gradient: true
-            - red: 0%
-              green: 0%
-              blue: 0%
-              num_leds: 10             
-          add_led_interval: 50ms
-          reverse: True
-      - flicker:
-          name: Flicker Effect
-          alpha: 95%
-          intensity: 1.5%
-      - addressable_scan:
-          name: Single Scan
-          move_interval: 30ms
-          scan_width: 1
-      - addressable_rainbow:
-          name: Rainbow Effect
-          speed: 12
-          width: 24
-      - addressable_twinkle:
-          name: Twinkly
-          twinkle_probability: 5%
-          progress_interval: 4ms
 
 ota:
   - platform: esphome
