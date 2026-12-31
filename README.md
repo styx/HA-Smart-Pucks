@@ -29,5 +29,11 @@ Smart Speaker Box
 Wiring Diagram for the Puck
 <img src="circuit_image.png" alt="Circuit Image" width="800">
 
+Wiring Diagram for the Puck without the LED ring (N16R8)
+<img src="circuit_image-no-ring.svg" alt="Circuit Image without the LED ring" width="800">
+
+* Connect the mic's L/R pin to 3V3. Left unconnected, it puts noise on both channels and the wake word stops working.
+* If the board restarts when it speaks (brownout), add the capacitor, use a better cable or charger, or lower `volume_max`.
+
 Wiring Diagram for the Box
 <img src="circuit_image-smart-box.png" width="800">

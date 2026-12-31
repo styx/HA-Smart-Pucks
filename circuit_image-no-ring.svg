@@ -1,0 +1,136 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1500' width='1600' height='1500'>
+<rect width='1600' height='1500' fill='#ffffff'/>
+<text x='50' y='60' font-size='32' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>Smart Puck wiring: no LED ring, with capacitor</text>
+<rect x='50' y='690' width='190' height='100' rx='10' fill='#eef1f5' stroke='#1c2430' stroke-width='2'/>
+<text x='145' y='732' font-size='21' text-anchor='middle' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>USB charger</text>
+<text x='145' y='762' font-size='18' text-anchor='middle' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>5 V, 2 A or more</text>
+<polyline points='240,740 330,740' fill='none' stroke='#5a6675' stroke-width='8' stroke-linejoin='round' stroke-linecap='round' />
+<text x='285' y='722' font-size='16' text-anchor='middle' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>USB-C</text>
+<rect x='330' y='110' width='300' height='790' rx='10' fill='#e3ebf7' stroke='#1c2430' stroke-width='2'/>
+<text x='350' y='150' font-size='26' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>ESP32-S3</text>
+<text x='350' y='178' font-size='18' text-anchor='start' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>N16R8 board</text>
+<text x='350' y='858' font-size='17' text-anchor='start' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>IN-OUT pad bridged</text>
+<text x='350' y='880' font-size='15' text-anchor='start' fill='#5a6675' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>(powers the 5V pin from USB)</text>
+<rect x='1090' y='110' width='300' height='330' rx='10' fill='#e6f4ea' stroke='#1c2430' stroke-width='2'/>
+<text x='1240' y='300' font-size='26' text-anchor='middle' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>INMP441</text>
+<text x='1240' y='328' font-size='18' text-anchor='middle' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>microphone</text>
+<polyline points='630,200 1090,200' fill='none' stroke='#d3222a' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='630' cy='200' r='7' fill='#d3222a'/>
+<circle cx='1090' cy='200' r='7' fill='#d3222a'/>
+<text x='614' y='207' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>3V3</text>
+<text x='1106' y='207' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>VDD</text>
+<polyline points='630,250 1090,250' fill='none' stroke='#1c2430' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='630' cy='250' r='7' fill='#1c2430'/>
+<circle cx='1090' cy='250' r='7' fill='#1c2430'/>
+<text x='614' y='257' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GND</text>
+<text x='1106' y='257' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GND</text>
+<polyline points='630,300 1090,300' fill='none' stroke='#c79a00' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='630' cy='300' r='7' fill='#c79a00'/>
+<circle cx='1090' cy='300' r='7' fill='#c79a00'/>
+<text x='614' y='307' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GPIO4</text>
+<text x='1106' y='307' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>WS</text>
+<polyline points='630,350 1090,350' fill='none' stroke='#1f7a45' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='630' cy='350' r='7' fill='#1f7a45'/>
+<circle cx='1090' cy='350' r='7' fill='#1f7a45'/>
+<text x='614' y='357' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GPIO5</text>
+<text x='1106' y='357' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>SCK</text>
+<polyline points='630,400 1090,400' fill='none' stroke='#2563c9' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='630' cy='400' r='7' fill='#2563c9'/>
+<circle cx='1090' cy='400' r='7' fill='#2563c9'/>
+<text x='614' y='407' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GPIO16</text>
+<text x='1106' y='407' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>SD</text>
+<polyline points='1090,150 1040,150 1040,200' fill='none' stroke='#d3222a' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='1090' cy='150' r='7' fill='#d3222a'/>
+<circle cx='1040' cy='200' r='7' fill='#d3222a'/>
+<text x='1106' y='157' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>L/R</text>
+<text x='1024' y='150' font-size='17' text-anchor='end' fill='#5a6675' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>L/R must go to 3V3 (right channel)</text>
+<rect x='1090' y='490' width='300' height='410' rx='10' fill='#f1e6f4' stroke='#1c2430' stroke-width='2'/>
+<text x='1290' y='540' font-size='24' text-anchor='middle' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>MAX98357A</text>
+<text x='1290' y='566' font-size='18' text-anchor='middle' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>amplifier</text>
+<polyline points='630,530 1090,530' fill='none' stroke='#e0703a' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='630' cy='530' r='7' fill='#e0703a'/>
+<circle cx='1090' cy='530' r='7' fill='#e0703a'/>
+<text x='614' y='537' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GPIO6</text>
+<text x='1106' y='537' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>LRC</text>
+<polyline points='630,575 1090,575' fill='none' stroke='#8e44ad' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='630' cy='575' r='7' fill='#8e44ad'/>
+<circle cx='1090' cy='575' r='7' fill='#8e44ad'/>
+<text x='614' y='582' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GPIO7</text>
+<text x='1106' y='582' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>BCLK</text>
+<polyline points='630,620 1090,620' fill='none' stroke='#8a1538' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='630' cy='620' r='7' fill='#8a1538'/>
+<circle cx='1090' cy='620' r='7' fill='#8a1538'/>
+<text x='614' y='627' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GPIO15</text>
+<text x='1106' y='627' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>DIN</text>
+<circle cx='1090' cy='665' r='7' fill='#9aa3af'/>
+<text x='1106' y='672' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GAIN  (leave empty)</text>
+<polyline points='630,710 1090,710' fill='none' stroke='#5a6675' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='14 10'/>
+<circle cx='630' cy='710' r='7' fill='#5a6675'/>
+<circle cx='1090' cy='710' r='7' fill='#5a6675'/>
+<text x='614' y='717' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GPIO2</text>
+<text x='1106' y='717' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>SD</text>
+<text x='860' y='700' font-size='16' text-anchor='middle' fill='#5a6675' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>optional: lets firmware switch the amp off</text>
+<polyline points='630,755 1090,755' fill='none' stroke='#1c2430' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='630' cy='755' r='7' fill='#1c2430'/>
+<circle cx='1090' cy='755' r='7' fill='#1c2430'/>
+<text x='614' y='762' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GND</text>
+<text x='1106' y='762' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GND</text>
+<polyline points='630,875 1090,875' fill='none' stroke='#d3222a' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='630' cy='875' r='7' fill='#d3222a'/>
+<circle cx='1090' cy='875' r='7' fill='#d3222a'/>
+<text x='614' y='882' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>5V</text>
+<text x='1106' y='882' font-size='19' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>VIN</text>
+<polyline points='1000,755 1000,803' fill='none' stroke='#1c2430' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<polyline points='1000,827 1000,875' fill='none' stroke='#d3222a' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='1000' cy='755' r='7' fill='#1c2430'/>
+<circle cx='1000' cy='875' r='7' fill='#d3222a'/>
+<path d='M 966 799 Q 1000 811 1034 799' fill='none' stroke='#1c2430' stroke-width='6'/>
+<polyline points='966,827 1034,827' fill='none' stroke='#d3222a' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' />
+<text x='1044' y='848' font-size='26' text-anchor='start' fill='#d3222a' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>+</text>
+<text x='1044' y='798' font-size='26' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>−</text>
+<text x='950' y='812' font-size='20' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>470-1000 µF, 10 V or 16 V</text>
+<text x='950' y='837' font-size='17' text-anchor='end' fill='#5a6675' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>as close to the amp as possible</text>
+<polyline points='1390,640 1460,640' fill='none' stroke='#5a6675' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<polyline points='1390,740 1460,740' fill='none' stroke='#5a6675' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='1390' cy='640' r='7' fill='#5a6675'/>
+<circle cx='1390' cy='740' r='7' fill='#5a6675'/>
+<text x='1376' y='647' font-size='24' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>+</text>
+<text x='1376' y='747' font-size='24' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>−</text>
+<path d='M1460 620 h30 v140 h-30 z M1490 640 l50 -40 v180 l-50 -40 z' fill='#eef1f5' stroke='#1c2430' stroke-width='3'/>
+<text x='1495' y='815' font-size='18' text-anchor='middle' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>Speaker 4 Ω 3 W</text>
+<text x='1495' y='840' font-size='16' text-anchor='middle' fill='#5a6675' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>neither wire</text>
+<text x='1495' y='860' font-size='16' text-anchor='middle' fill='#5a6675' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>to GND</text>
+<polyline points='50,950 1550,950' fill='none' stroke='#c9d0d9' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />
+<text x='50' y='1000' font-size='26' text-anchor='start' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>Where the capacitor goes: amp board, front side</text>
+<rect x='120' y='1030' width='800' height='190' rx='10' fill='#8c3a78' stroke='#4f1f43' stroke-width='2'/>
+<circle cx='190' cy='1175' r='26' fill='#c9ccd1' stroke='#1c2430' stroke-width='3'/>
+<text x='190' y='1130' font-size='22' text-anchor='middle' fill='#ffffff' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>LRC</text>
+<circle cx='300' cy='1175' r='26' fill='#c9ccd1' stroke='#1c2430' stroke-width='3'/>
+<text x='300' y='1130' font-size='22' text-anchor='middle' fill='#ffffff' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>BCLK</text>
+<circle cx='410' cy='1175' r='26' fill='#c9ccd1' stroke='#1c2430' stroke-width='3'/>
+<text x='410' y='1130' font-size='22' text-anchor='middle' fill='#ffffff' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>DIN</text>
+<circle cx='520' cy='1175' r='26' fill='#c9ccd1' stroke='#1c2430' stroke-width='3'/>
+<text x='520' y='1130' font-size='22' text-anchor='middle' fill='#ffffff' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GAIN</text>
+<circle cx='630' cy='1175' r='26' fill='#c9ccd1' stroke='#1c2430' stroke-width='3'/>
+<text x='630' y='1130' font-size='22' text-anchor='middle' fill='#ffffff' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>SD</text>
+<circle cx='740' cy='1175' r='26' fill='#ffd54a' stroke='#1c2430' stroke-width='3'/>
+<text x='740' y='1130' font-size='22' text-anchor='middle' fill='#ffffff' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>GND</text>
+<circle cx='850' cy='1175' r='26' fill='#ffd54a' stroke='#1c2430' stroke-width='3'/>
+<text x='850' y='1130' font-size='22' text-anchor='middle' fill='#ffffff' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>VIN</text>
+<text x='150' y='1075' font-size='22' text-anchor='start' fill='#ffffff' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>MAX98357A</text>
+<polyline points='740,1175 740,1300' fill='none' stroke='#1c2430' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' />
+<polyline points='850,1175 850,1300' fill='none' stroke='#d3222a' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' />
+<rect x='690' y='1300' width='210' height='150' rx='14' fill='#2f3b52' stroke='#1c2430' stroke-width='3'/>
+<path d='M704 1300 h40 v150 h-40 a14 14 0 0 1 -14 -14 v-122 a14 14 0 0 1 14 -14 z' fill='#d7dce4' stroke='#1c2430' stroke-width='3'/>
+<text x='717' y='1385' font-size='34' text-anchor='middle' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>−</text>
+<text x='822' y='1370' font-size='22' text-anchor='middle' fill='#ffffff' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>470-1000 µF</text>
+<text x='822' y='1398' font-size='18' text-anchor='middle' fill='#ffffff' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>10-16 V</text>
+<text x='670' y='1345' font-size='19' text-anchor='end' fill='#1c2430' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>Striped side, short leg</text>
+<text x='670' y='1371' font-size='19' text-anchor='end' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>to GND</text>
+<text x='925' y='1345' font-size='19' text-anchor='start' fill='#d3222a' font-weight='bold' font-family='DejaVu Sans, Liberation Sans, sans-serif'>Long leg (+)</text>
+<text x='925' y='1371' font-size='19' text-anchor='start' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>to VIN</text>
+<text x='970' y='1080' font-size='19' text-anchor='start' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>• Solder it to the same two pads as the power wires.</text>
+<text x='970' y='1114' font-size='19' text-anchor='start' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>• Keep the legs under about 2 cm.</text>
+<text x='970' y='1148' font-size='19' text-anchor='start' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>• Reversed, it can burst. Check the stripe twice.</text>
+<text x='970' y='1182' font-size='19' text-anchor='start' fill='#1c2430' font-weight='normal' font-family='DejaVu Sans, Liberation Sans, sans-serif'>• Insulate the legs so they can’t touch.</text>
+</svg>

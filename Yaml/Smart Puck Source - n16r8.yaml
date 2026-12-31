@@ -134,6 +134,8 @@ media_player:
     name: VA Circle Media Player
     buffer_size: 65536
     volume_initial: 100%
+    # Louder replies pull the supply down and restart the board (brownout), until the power wiring is fixed
+    volume_max: 65%
     announcement_pipeline:
       speaker: voice_resampler
       format: MP3
